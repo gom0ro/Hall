@@ -29,7 +29,7 @@
         {% endfor %}
     </div>
 
-    <p style="margin-top:20px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-muted);">
+    <p class="calendar-info">
         {{ hall.capacity }} гостей · {{ hall.price_per_hour|floatformat:0 }} ₸/час
     </p>
 
@@ -47,7 +47,7 @@
         </ul>
     </div>
 
-    <p style="margin-top:28px;">
+    <p class="back-link">
         <a class="text-link" href="{% url 'banquet_hall_detail' banquet_hall.id %}">← {{ banquet_hall.name }}</a>
     </p>
 {% endblock %}

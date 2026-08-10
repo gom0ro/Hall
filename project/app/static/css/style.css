@@ -205,6 +205,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 22px 4px;
   text-decoration: none;
   text-transform: uppercase;
@@ -221,6 +222,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 20px 4px;
   border-bottom: 1px solid var(--color-border);
   text-transform: uppercase;
@@ -252,7 +254,9 @@ h2 {
   margin-bottom: 8px;
 }
 
-.form-field input {
+.form-field input,
+.form-field select,
+.form-field textarea {
   width: 100%;
   border: none;
   border-bottom: 1px solid var(--color-border);
@@ -266,7 +270,14 @@ h2 {
   transition: border-color 0.2s;
 }
 
-.form-field input:focus {
+.form-field textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
   border-color: var(--color-text);
 }
 
@@ -294,6 +305,15 @@ h2 {
   letter-spacing: 0.14em;
   color: var(--color-text);
   text-transform: uppercase;
+  text-align: center;
+}
+
+.calendar-info {
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .calendar-nav a {
@@ -362,14 +382,49 @@ a.day:hover {
   margin-top: 56px;
 }
 
+.hall-photo {
+  margin-bottom: 32px;
+}
+
+.hall-photo img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.hall-description {
+  max-width: 720px;
+  color: var(--color-muted);
+  margin-bottom: 36px;
+}
+
+.back-link {
+  margin-top: 28px;
+}
+
 .map {
   margin-top: 48px;
   border: 1px solid var(--color-border);
 }
 
+.map iframe {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .calendar-nav h2 {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 640px) {
   .page {
-    padding: 40px 16px 72px;
+    padding: 36px 16px 64px;
+  }
+
+  .site-header {
+    padding: 0 16px;
   }
 
   .site-header .inner {
@@ -377,11 +432,100 @@ a.day:hover {
   }
 
   .brand {
+    font-size: 17px;
     letter-spacing: 0.28em;
+  }
+
+  .site-nav {
+    gap: 18px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 28px;
   }
 
   .day,
   .day-empty {
-    min-height: 56px;
+    min-height: 48px;
+    font-size: 12px;
+  }
+
+  .weekday {
+    padding: 10px 0;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .calendar-nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .calendar-nav a {
+    font-size: 10px;
+  }
+
+  .list a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 18px 2px;
+    font-size: 12px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px 2px;
+    font-size: 11px;
+  }
+
+  .btn {
+    padding: 15px 24px;
+    font-size: 10px;
+  }
+
+  .social {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .auth-card {
+    margin: 32px auto 0;
+  }
+
+  .map iframe {
+    height: 280px;
+  }
+
+  .hall-photo img {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    letter-spacing: 0.2em;
+  }
+
+  .site-nav a {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-greet {
+    display: none;
+  }
+
+  .calendar {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .day,
+  .day-empty {
+    min-height: 42px;
+    font-size: 11px;
   }
 }
