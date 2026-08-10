@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Наши залы — Hall{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">Каталог</p>
+    <h1>Банкетные залы</h1>
+
+    <ul class="list">
+        {% for bh in banquet_halls %}
+            <li>
+                <a href="{% url 'banquet_hall_detail' bh.id %}">
+                    <span>{{ bh.name }}</span>
+                    <span class="muted">{{ bh.halls.count }} зала внутри · {{ bh.address|default:"Подробнее" }} →</span>
+                </a>
+            </li>
+        {% empty %}
+            <li><span class="muted">Банкетные залы пока не добавлены.</span></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

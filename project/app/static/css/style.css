@@ -1,0 +1,387 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f6f4;
+  --color-text: #111111;
+  --color-muted: #8a8a8a;
+  --color-border: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-text);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+}
+
+.site-header .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: opacity 0.2s;
+}
+
+.site-nav a:hover {
+  opacity: 0.5;
+}
+
+.nav-greet {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+
+.page-narrow {
+  max-width: 720px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+}
+
+.site-footer .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ---------- Typography ---------- */
+
+h1 {
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 48px 0 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.text-link {
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+
+.text-link:hover {
+  border-color: var(--color-text);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--color-text);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border: 1px solid var(--color-text);
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.75;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.social {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.social .btn {
+  flex: 1;
+}
+
+/* ---------- Lists ---------- */
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition: background 0.2s;
+}
+
+.list a:hover {
+  background: var(--color-surface);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Forms ---------- */
+
+.auth-card {
+  max-width: 420px;
+  margin: 48px auto 0;
+}
+
+.form {
+  margin-top: 36px;
+}
+
+.form-field {
+  margin-bottom: 30px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+
+.form-field input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 14px;
+  background: transparent;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-field input:focus {
+  border-color: var(--color-text);
+}
+
+.form-error {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #a33a2e;
+}
+
+/* ---------- Calendar ---------- */
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.calendar-nav h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.calendar-nav a {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.calendar-nav a:hover {
+  opacity: 0.5;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.calendar > * {
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.weekday {
+  padding: 14px 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+a.day:hover {
+  background: var(--color-surface);
+}
+
+.day.booked {
+  background: var(--color-text);
+  color: #ffffff;
+}
+
+.day.past {
+  color: var(--color-border);
+  cursor: default;
+}
+
+.day-empty {
+  min-height: 96px;
+  background: var(--color-surface);
+}
+
+.halls-section {
+  margin-top: 56px;
+}
+
+.map {
+  margin-top: 48px;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 40px 16px 72px;
+  }
+
+  .site-header .inner {
+    height: 60px;
+  }
+
+  .brand {
+    letter-spacing: 0.28em;
+  }
+
+  .day,
+  .day-empty {
+    min-height: 56px;
+  }
+}

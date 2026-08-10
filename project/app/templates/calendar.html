@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Календарь — {{ hall.name }}{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">{{ banquet_hall.name }}</p>
+
+    <div class="calendar-nav">
+        <a href="{% url 'calendar_specific' hall.id prev_year prev_month %}">← {{ prev_month_name }}</a>
+        <h2>{{ hall.name }} · {{ month_name }} {{ year }}</h2>
+        <a href="{% url 'calendar_specific' hall.id next_year next_month %}">{{ next_month_name }} →</a>
+    </div>
+
+    <div class="calendar">
+        <div class="weekday">Пн</div><div class="weekday">Вт</div><div class="weekday">Ср</div>
+        <div class="weekday">Чт</div><div class="weekday">Пт</div><div class="weekday">Сб</div><div class="weekday">Вс</div>
+        {% for day in days %}
+            {% if day %}
+                {% if day in booked_days %}
+                    <div class="day booked">{{ day }}</div>
+                {% elif day in past_days %}
+                    <div class="day past">{{ day }}</div>
+                {% else %}
+                    <a class="day" href="{% url 'book' hall.id year month day %}">{{ day }}</a>
+                {% endif %}
+            {% else %}
+                <div class="day-empty"></div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <p style="margin-top:20px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-muted);">
+        {{ hall.capacity }} гостей · {{ hall.price_per_hour|floatformat:0 }} ₸/час
+    </p>
+
+    <div class="halls-section">
+        <h2>Залы {{ banquet_hall.name }}</h2>
+        <ul class="list">
+            {% for h in halls %}
+                <li>
+                    <a href="{% url 'calendar' h.id %}">
+                        <span>{{ h.name }}{% if h.id == hall.id %} <span class="muted">— этот зал</span>{% endif %}</span>
+                        <span class="muted">{{ h.capacity }} гостей →</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <p style="margin-top:28px;">
+        <a class="text-link" href="{% url 'banquet_hall_detail' banquet_hall.id %}">← {{ banquet_hall.name }}</a>
+    </p>
+{% endblock %}

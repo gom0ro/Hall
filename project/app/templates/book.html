@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Бронирование — {{ hall.name }}{% endblock %}
+
+{% block page_class %}page-narrow{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">{{ banquet_hall.name }} · {{ hall.name }}</p>
+    <h1>Бронирование на {{ date }}</h1>
+
+    <div class="detail-row">
+        <span>Вместимость</span>
+        <span class="muted">{{ hall.capacity }} гостей</span>
+    </div>
+    <div class="detail-row">
+        <span>Цена</span>
+        <span class="muted">{{ hall.price_per_hour|floatformat:0 }} ₸/час</span>
+    </div>
+    {% if booked_times %}
+        <div class="detail-row">
+            <span>Занято на этот день</span>
+            <span class="muted">{% for t in booked_times %}{{ t|time:"H:i" }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+        </div>
+    {% endif %}
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        {% include "partials/form_fields.html" %}
+        <button type="submit" class="btn btn-block">Подтвердить бронь</button>
+    </form>
+
+    <p style="margin-top:28px;">
+        <a class="text-link" href="{% url 'calendar_specific' hall.id date.year date.month %}">← Назад к календарю</a>
+    </p>
+{% endblock %}
